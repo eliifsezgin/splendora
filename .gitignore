@@ -1,0 +1,21 @@
+# Gizli bilgiler
+.env
+.env.*
+!.env.example
+
+# Yedekler ve sistem dosyalari
+*.zip
+*.tar
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
+.claude/
+
+# Yonetici hesabi iceren veritabani dokumleri
+splendora_db.sql
+yedek_*.sql
+yedek_uploads_*/
+
+# Buyuk videolar
+test_videolari/

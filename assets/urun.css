@@ -1,0 +1,135 @@
+/* Splendora — ürün sayfası ek stilleri: puan özeti, yorumlar, fotoğraf galerisi */
+
+.puan-ozet-kisa { display: inline-flex; align-items: center; gap: 8px; margin: -6px 0 16px; font-size: 13px; color: #4a3c3e; text-decoration: none; }
+.puan-ozet-kisa span { color: #999; }
+
+/* ── Yorumlar ── */
+.yorumlar { margin-top: 80px; scroll-margin-top: calc(var(--header-height) + 20px); }
+.yorumlar > h2 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 26px; text-align: center; color: #2e2222; margin: 0 0 30px; }
+.yorum-izgara { display: grid; grid-template-columns: 300px 1fr; gap: 36px; align-items: start; }
+
+.puan-kutu { background: #fff; border: 1px solid var(--border-color); border-radius: 22px; padding: 26px; text-align: center; position: sticky; top: calc(var(--header-height) + 20px); }
+.puan-buyuk { font-family: 'Playfair Display', serif; font-size: 46px; color: #2e2222; line-height: 1; }
+.puan-kutu .yildizlar { font-size: 17px; display: block; margin: 10px 0 6px; }
+.puan-kutu small { color: #999; font-size: 12px; }
+.dagilim { margin-top: 18px; text-align: left; }
+.dagilim div { display: grid; grid-template-columns: 34px 1fr 26px; gap: 10px; align-items: center; font-size: 12px; color: #777; margin: 6px 0; }
+.dagilim .cubuk { height: 7px; border-radius: 4px; background: var(--accent-pink); overflow: hidden; }
+.dagilim .cubuk span { display: block; height: 100%; background: #d4a840; border-radius: 4px; }
+
+.yorum-yaz-btn {
+    margin-top: 20px; width: 100%; padding: 13px; border: 1px solid #4a3c3e; border-radius: 50px; background: none; cursor: pointer;
+    font-family: inherit; font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: #4a3c3e;
+}
+.yorum-yaz-btn:hover { background: #4a3c3e; color: #fff; }
+
+.yorum { background: #fff; border: 1px solid var(--border-color); border-radius: 20px; padding: 20px 22px; margin-bottom: 12px; }
+.yorum-ust { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+.yorum-ust strong { font-size: 14px; font-weight: 500; color: #2e2222; }
+.yorum-ust time { font-size: 11px; color: #aaa; }
+.yorum .yildizlar { font-size: 12px; }
+.yorum p { margin: 10px 0 0; font-size: 14px; line-height: 1.7; color: #555; white-space: pre-line; overflow-wrap: anywhere; }
+.yorum-yok { text-align: center; color: #999; padding: 40px 20px; border: 1px dashed var(--border-color); border-radius: 20px; }
+
+.yorum-form { background: #fff; border: 1px solid var(--border-color); border-radius: 22px; padding: 24px; margin-bottom: 20px; scroll-margin-top: calc(var(--header-height) + 20px); }
+.yorum-form h3 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 19px; margin: 0 0 6px; }
+.yorum-form > label, .yorum-form #puanEtiket { display: block; font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #999; margin: 16px 0 7px; }
+.yorum-form input[type=text], .yorum-form textarea {
+    width: 100%; padding: 12px 14px; border: 1px solid var(--border-color); border-radius: 12px;
+    font-family: inherit; font-size: 14px; outline: none; background: #fff;
+}
+.yorum-form textarea { min-height: 110px; resize: vertical; }
+.yorum-form input[type=text]:focus, .yorum-form textarea:focus { border-color: var(--logo-color); }
+
+.puan-sec { display: inline-flex; flex-direction: row-reverse; gap: 4px; }
+.puan-sec input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.puan-sec label { font-size: 26px; color: #e3d6d2; cursor: pointer; transition: color .15s; }
+.puan-sec label:hover, .puan-sec label:hover ~ label, .puan-sec input:checked ~ label { color: #d4a840; }
+.puan-sec input:focus-visible + label { outline: 2px solid var(--logo-color); outline-offset: 2px; border-radius: 4px; }
+
+.tuzak { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+
+.yorum-gonder {
+    margin-top: 16px; padding: 13px 28px; border: none; border-radius: 50px; background: #4a3c3e; color: #fff; cursor: pointer;
+    font-family: inherit; font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+}
+.yorum-gonder:hover { background: var(--logo-color); }
+
+.yorum-uyari { border-radius: 12px; padding: 12px 16px; font-size: 13px; margin-bottom: 16px; }
+.yorum-uyari.ok { background: #effaf4; color: #2f7a55; border: 1px solid #cdebdc; }
+.yorum-uyari.hata { background: #fef2f2; color: #b23b3b; border: 1px solid #f5d0d0; }
+.yorum-uyari ul { margin: 0; padding-left: 18px; }
+
+@media (max-width: 900px) {
+    .yorum-izgara { grid-template-columns: 1fr; gap: 18px; }
+    .puan-kutu { position: static; }
+}
+
+/* ── Fotoğraf galerisi ── */
+.urun-galeri { min-width: 0; }
+.galeri-ok {
+    position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%;
+    border: none; background: rgba(255,255,255,.85); color: #4a3c3e; cursor: pointer; font-size: 13px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.08); opacity: 0; transition: opacity .25s, background .2s; z-index: 2;
+}
+.galeri-ok.sol { left: 14px; }
+.galeri-ok.sag { right: 14px; }
+.urun-gorsel:hover .galeri-ok, .galeri-ok:focus-visible { opacity: 1; }
+.galeri-ok:hover { background: #fff; color: var(--logo-color); }
+.urun-gorsel.yakin .galeri-ok { opacity: 0; pointer-events: none; }
+.galeri-sayac {
+    position: absolute; right: 16px; bottom: 16px; background: rgba(46,34,34,.55); color: #fff;
+    font-size: 11px; letter-spacing: 1px; padding: 4px 10px; border-radius: 20px; pointer-events: none;
+}
+.galeri-kucuk { display: flex; gap: 10px; margin-top: 14px; overflow-x: auto; padding-bottom: 4px; }
+.galeri-kucuk button {
+    flex: 0 0 78px; height: 78px; padding: 0; border-radius: 14px; overflow: hidden; cursor: pointer;
+    border: 2px solid transparent; background: #f5eeec; opacity: .65; transition: opacity .2s, border-color .2s;
+}
+.galeri-kucuk button img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.galeri-kucuk button:hover { opacity: 1; }
+.galeri-kucuk button.aktif { opacity: 1; border-color: var(--logo-color); }
+
+@media (hover: none) {
+    .galeri-ok { opacity: 1; width: 34px; height: 34px; }
+}
+
+/* ── Yorum fotoğrafları ── */
+.yorum-form > label small { text-transform: none; letter-spacing: 0; font-weight: 400; color: #b5a5a7; }
+.yorum-foto-sec { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.yorum-foto-sec input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.yorum-foto-dugme { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px dashed var(--logo-color); border-radius: 12px; font-size: 13px; color: #6b5052; cursor: pointer; background: #fffaf9; }
+.yorum-foto-dugme:hover { background: var(--accent-pink); }
+.yorum-foto-dugme i { color: var(--logo-color); }
+.yorum-foto-sec input[type=file]:focus-visible + .yorum-foto-onizleme, .yorum-foto-sec:focus-within .yorum-foto-dugme { outline: 2px solid var(--logo-color); outline-offset: 2px; }
+.yorum-foto-onizleme { display: flex; gap: 8px; }
+.yorum-foto-onizleme img { width: 52px; height: 52px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border-color); }
+.yorum-foto-uyari { margin-top: 8px; font-size: 12px; color: #b23b3b; }
+.yorum-foto-uyari[hidden] { display: none; }
+.yorum-foto-not { display: block; margin-top: 8px; font-size: 11px; color: #aaa; }
+
+.yorum-fotolar { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.yorum-foto { padding: 0; border: none; background: none; cursor: zoom-in; border-radius: 12px; overflow: hidden; }
+.yorum-foto img { display: block; width: 84px; height: 84px; object-fit: cover; transition: transform .3s; }
+.yorum-foto:hover img { transform: scale(1.06); }
+.yorum-foto:focus-visible { outline: 2px solid var(--logo-color); outline-offset: 2px; }
+
+.musteri-fotolari { background: #fff; border: 1px solid var(--border-color); border-radius: 20px; padding: 18px 22px; margin-bottom: 14px; }
+.musteri-fotolari h3 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 17px; margin: 0 0 12px; color: #2e2222; }
+.musteri-fotolari h3 i { color: var(--logo-color); font-size: 14px; margin-right: 6px; }
+.musteri-fotolari h3 span { font-family: 'Poppins', sans-serif; font-size: 12px; color: #aaa; }
+.musteri-foto-serit { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+.musteri-foto-serit .yorum-foto img { width: 96px; height: 96px; }
+
+.foto-kutu { border: none; padding: 0; background: transparent; max-width: min(92vw, 900px); max-height: 92vh; overflow: visible; }
+.foto-kutu::backdrop { background: rgba(30, 20, 22, .82); }
+.foto-kutu img { display: block; max-width: min(92vw, 900px); max-height: 86vh; border-radius: 16px; object-fit: contain; }
+.foto-kapat, .foto-ok { position: absolute; width: 42px; height: 42px; border-radius: 50%; border: none; background: rgba(255,255,255,.92); color: #4a3c3e; cursor: pointer; font-size: 15px; }
+.foto-kapat { top: -14px; right: -14px; }
+.foto-ok { top: 50%; transform: translateY(-50%); }
+.foto-ok.sol { left: -56px; } .foto-ok.sag { right: -56px; }
+.foto-kutu.tek .foto-ok { display: none; }
+@media (max-width: 760px) {
+    .foto-ok.sol { left: 8px; } .foto-ok.sag { right: 8px; }
+    .foto-kapat { top: 8px; right: 8px; }
+}

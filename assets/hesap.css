@@ -1,0 +1,85 @@
+/* Splendora — müşteri hesabı sayfaları (uye_giris.php, hesap.php) */
+body { background: #faf8f8; }
+.hesap-sayfa { max-width: 980px; margin: 0 auto; padding: 50px 4% 80px; }
+.hesap-sayfa h1 {
+    font-family: 'Playfair Display', serif; font-weight: 400; font-size: 30px; letter-spacing: 3px;
+    text-transform: uppercase; text-align: center; color: #2e2222; margin: 0 0 8px;
+}
+.hesap-sayfa .alt-baslik { text-align: center; color: #999; font-size: 13px; margin: 0 0 30px; }
+.hesap-kart { background: #fff; border: 1px solid var(--border-color); border-radius: 22px; padding: 30px; }
+.hesap-kart h2 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 22px; color: #2e2222; margin: 0 0 6px; }
+.hesap-kart .aciklama { font-size: 13px; color: #999; margin: 0 0 22px; line-height: 1.6; }
+
+.giris-izgara { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+
+.alan { margin-bottom: 14px; }
+.alan label { display: block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #999; margin-bottom: 6px; }
+.alan input, .alan textarea, .alan select {
+    width: 100%; padding: 13px 14px; border: 1px solid var(--border-color); border-radius: 12px;
+    font-family: inherit; font-size: 14px; background: #faf8f8; box-sizing: border-box;
+}
+.alan textarea { min-height: 90px; resize: vertical; }
+.alan input:focus, .alan textarea:focus, .alan select:focus { outline: none; border-color: var(--logo-color); background: #fff; }
+.alan input[readonly] { color: #999; }
+.alan small { display: block; font-size: 11px; color: #aaa; margin-top: 5px; }
+.iki-alan { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.onay-satir { display: flex; gap: 10px; align-items: flex-start; font-size: 12px; color: #777; line-height: 1.6; margin: 6px 0 16px; }
+.onay-satir input { margin-top: 3px; accent-color: var(--logo-color); }
+.onay-satir a { color: var(--logo-color); }
+
+.hesap-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 50px;
+    background: var(--button-bg); border: none; border-radius: 12px; cursor: pointer; text-decoration: none;
+    font-family: inherit; font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: #555;
+    transition: background .3s;
+}
+.hesap-btn:hover { background: #ddb0b4; }
+.hesap-btn.koyu { background: #2e2222; color: #fff; }
+.hesap-btn.koyu:hover { background: #4a3535; }
+.hesap-btn.ince { width: auto; height: 42px; padding: 0 22px; }
+
+.uyari { border-radius: 14px; padding: 14px 18px; font-size: 13px; margin-bottom: 20px; line-height: 1.6; }
+.uyari:not(.hata):not(.basari) { background: #fdf6f2; border: 1px solid #ecdede; color: #6b5052; }
+.uyari.hata { background: #fef2f2; border: 1px solid #f5c6c6; color: #b54848; }
+.uyari.basari { background: #f0f8f3; border: 1px solid #c3e3cf; color: #2f7a55; }
+.uyari ul { margin: 0; padding-left: 18px; }
+
+/* hesap.php */
+.hesap-ust { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.hesap-ust .selam { font-family: 'Playfair Display', serif; font-size: 26px; color: #2e2222; }
+.hesap-ust .selam small { display: block; font-family: 'Poppins', sans-serif; font-size: 12px; color: #999; margin-top: 4px; }
+.hesap-sekmeler { display: flex; gap: 6px; padding: 5px; border-radius: 40px; background: #f3e9e7; margin-bottom: 22px; width: fit-content; flex-wrap: wrap; }
+.hesap-sekmeler a {
+    padding: 10px 20px; border-radius: 40px; text-decoration: none; color: #8a6b6d;
+    font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+}
+.hesap-sekmeler a.aktif { background: #2e2222; color: #fff; }
+
+.siparis-satir {
+    display: grid; grid-template-columns: auto 1fr auto auto; gap: 18px; align-items: center;
+    padding: 18px 0; border-bottom: 1px solid var(--border-color); text-decoration: none; color: inherit;
+}
+.siparis-satir:last-child { border-bottom: none; }
+.siparis-satir:hover .siparis-no { color: var(--logo-color); }
+.siparis-gorseller { display: flex; }
+.siparis-gorseller img, .siparis-gorseller span {
+    width: 52px; height: 52px; border-radius: 12px; object-fit: cover; border: 2px solid #fff; background: #f5eeec; margin-left: -14px;
+}
+.siparis-gorseller > :first-child { margin-left: 0; }
+.siparis-gorseller span { display: flex; align-items: center; justify-content: center; font-size: 11px; color: #8a6b6d; }
+.siparis-no { font-family: 'Playfair Display', serif; font-size: 17px; color: #2e2222; transition: color .3s; }
+.siparis-no small { display: block; font-family: 'Poppins', sans-serif; font-size: 11px; color: #999; margin-top: 3px; }
+.durum-rozet { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 12px; border-radius: 20px; background: #f3e9e7; color: #8a6b6d; white-space: nowrap; }
+.durum-rozet.Hazırlanıyor { background: #fdf3e3; color: #a06a1f; }
+.durum-rozet.Kargoda { background: #e8f1fb; color: #2d6aa8; }
+.durum-rozet.Teslim { background: #e8f5ee; color: #2f7a55; }
+.durum-rozet.İptal { background: #fef2f2; color: #b54848; }
+.siparis-tutar { font-weight: 600; color: #2e2222; white-space: nowrap; }
+.bos-durum { text-align: center; padding: 30px 10px; color: #999; font-size: 14px; }
+.bos-durum i { font-size: 34px; color: var(--logo-color); display: block; margin-bottom: 12px; }
+
+@media (max-width: 760px) {
+    .giris-izgara, .iki-alan { grid-template-columns: 1fr; }
+    .siparis-satir { grid-template-columns: 1fr auto; }
+    .siparis-gorseller { grid-column: 1 / -1; }
+}

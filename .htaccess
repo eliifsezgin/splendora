@@ -1,0 +1,15 @@
+# Splendora — Apache ayarları
+
+# Veritabanı yedekleri, SQL dosyaları ve gizli dosyalar tarayıcıdan indirilemesin
+<FilesMatch "\.(sql|bak|log|md|sh|ini)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Klasör içeriği listelenmesin (ör. uploads/)
+Options -Indexes
+
+# Ana adres doğrudan mağazayı açsın
+DirectoryIndex anasayfa.php

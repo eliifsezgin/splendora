@@ -1,0 +1,52 @@
+# Splendora — arama motoru kuralları
+# Site alan adına yüklendiğinde aşağıdaki satırın başındaki # işaretini kaldırıp
+# kendi alan adınızı yazın (ör. https://www.splendora.com.tr/sitemap.php):
+# Sitemap: https://ALANADINIZ/sitemap.php
+
+User-agent: *
+Disallow: /admin.php
+Disallow: /index.php
+Disallow: /urun_ekle.php
+Disallow: /urun_listele.php
+Disallow: /siparisler.php
+Disallow: /mesajlar.php
+Disallow: /yorumlar.php
+Disallow: /hesabim.php
+Disallow: /login.php
+Disallow: /logout.php
+Disallow: /sil.php
+Disallow: /siparis.php
+Disallow: /kuponlar.php
+Disallow: /kampanya.php
+Disallow: /set_indirimi.php
+Disallow: /stok_talepleri.php
+Disallow: /stok_talep.php
+Disallow: /iletisim_ayarlari.php
+Disallow: /hediye_paketi.php
+Disallow: /instagram_galeri.php
+Disallow: /satis_raporu.php
+Disallow: /urun_360.php
+Disallow: /uye_giris.php
+Disallow: /uye_sifremi_unuttum.php
+Disallow: /uye_sifre_yenile.php
+Disallow: /iade_talep.php
+Disallow: /iade_talepleri.php
+Disallow: /yedek.php
+Disallow: /musteriler.php
+Disallow: /istatistikler.php
+Disallow: /favori.php
+Disallow: /hesap.php
+Disallow: /uye_cikis.php
+Disallow: /urun_360_kaydet.php
+Disallow: /siparis_yazdir.php
+Disallow: /siparis_disa_aktar.php
+Disallow: /kupon_kontrol.php
+Disallow: /hediye_cekleri.php
+Disallow: /hediye_ceki_kontrol.php
+Disallow: /hediye_ceki_yazdir.php
+Disallow: /bulten.php
+Disallow: /bulten_aboneleri.php
+Disallow: /toplu_duzenle.php
+Disallow: /odeme.php
+Disallow: /odeme_sonuc.php
+Disallow: /odeme_ayarlari.php

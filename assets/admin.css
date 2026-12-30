@@ -1,0 +1,58 @@
+/* Splendora — admin paneli ortak stilleri (yan menü, üst bar, kartlar). Yeni admin sayfaları bu dosyayı kullanır. */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --pink:      #fdf1f3;
+    --rose:      #e8c4c7;
+    --rose-dark: #c9a2a8;
+    --border:    #ecdede;
+    --text:      #2e2222;
+    --muted:     #999;
+    --bg:        #faf8f8;
+    --white:     #ffffff;
+    --danger:    #e07070;
+    --success:   #7abf9a;
+    --warn:      #d4a840;
+    --sidebar-w: 220px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+    width: var(--sidebar-w); background: var(--white); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; z-index: 100;
+}
+.sidebar-logo { padding: 28px 24px 22px; border-bottom: 1px solid var(--border); }
+.sidebar-logo span {
+    font-family: 'Playfair Display', serif; font-size: 20px; letter-spacing: 5px;
+    color: var(--rose-dark); text-transform: uppercase;
+}
+.sidebar-logo small { display: block; font-size: 10px; letter-spacing: 2px; color: var(--muted); margin-top: 3px; text-transform: uppercase; }
+.sidebar-nav { flex: 1; padding: 20px 0; }
+.nav-item {
+    display: flex; align-items: center; gap: 12px; padding: 13px 24px; font-size: 12px; font-weight: 500;
+    letter-spacing: 1px; text-transform: uppercase; color: var(--muted); text-decoration: none;
+    border-left: 3px solid transparent; transition: all .2s;
+}
+.nav-item i { font-size: 15px; width: 18px; }
+.nav-item.active { color: var(--rose-dark); background: var(--pink); border-left-color: var(--rose-dark); font-weight: 600; }
+.nav-item:hover:not(.active) { color: var(--rose-dark); background: var(--pink); }
+.sidebar-footer { padding: 20px 24px; border-top: 1px solid var(--border); }
+.logout-btn { display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 1px; color: var(--muted); text-decoration: none; text-transform: uppercase; }
+.logout-btn:hover { color: var(--danger); }
+
+/* ── MAIN ── */
+.main { margin-left: var(--sidebar-w); flex: 1; min-width: 0; }
+.topbar {
+    background: var(--white); border-bottom: 1px solid var(--border); padding: 0 32px; height: 70px;
+    display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50;
+}
+.topbar-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 400; }
+.stat-pill {
+    background: var(--pink); color: var(--rose-dark); font-size: 11px; font-weight: 600; letter-spacing: 1px;
+    padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border); text-decoration: none;
+}
+.content { padding: 28px 32px; }
